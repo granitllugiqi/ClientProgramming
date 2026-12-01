@@ -2,7 +2,11 @@
 
 A responsive market dashboard for **Client Programming · Group B · RIT Kosovo**. The project focuses on cryptocurrency pairs from Binance, letting users check prices, follow recent trends, save favourites, and compare assets in one page.
 
-**Status:** In development. This repository currently contains project documentation; the application files will be added as each team member completes their section.
+**Status:** In development. Part 3 (history and auto-refresh) has a working standalone preview. The full dashboard will be assembled as the other sections are completed.
+
+### Part 3 preview
+
+Open `practice/history-refresh.html` with **VS Code Live Server** to test actual BTC/ETH history, refresh controls, and theme compatibility. The preview's temporary helpers are separate from the dashboard code. See [Part 3 handoff](docs/part-3-handoff.md) for integration steps and test results.
 
 ## Live demo
 
