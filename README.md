@@ -4,6 +4,10 @@ A responsive market dashboard for **Client Programming · Group B · RIT Kosovo*
 
 **Status:** In development. Part 1 (search and popular pairs), Part 2 (navbar and selected quote) and Part 3 (history and auto-refresh) have working standalone previews. The full dashboard will be assembled as the other sections are completed.
 
+### Dashboard preview (Parts 1–3 together)
+
+Open `practice/dashboard-preview.html` with **VS Code Live Server** to run search, popular pairs, the selected quote, history, and auto-refresh on one page in the final layout. Watchlist and comparison are placeholders until Parts 4 and 5 are added.
+
 ### Part 1 preview
 
 Open `practice/market-overview.html` with **VS Code Live Server** to test symbol search, the popular pairs table, and the Gainers/Losers filter with live Binance data. See [Part 1 handoff](docs/part-1-handoff.md) for integration steps and test results.
