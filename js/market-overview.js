@@ -205,15 +205,17 @@ async function loadMarketOverview() {
 
         if (quotes.length === 0) {
             showOverviewStatus('No market data returned.', true);
-            return;
+            return false;
         }
 
         overviewQuotes = quotes;
         renderOverview();
         renderTopMovers();
         showOverviewStatus('', false);
+        return true;
     } catch (error) {
         showOverviewStatus('Could not update the popular pairs. Try again later.', true);
+        return false;
     }
 }
 /* END Granit Llugiqi. */
