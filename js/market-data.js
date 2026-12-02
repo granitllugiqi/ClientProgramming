@@ -135,11 +135,17 @@ function getSelectedQuote() {
     return selectedQuote;
 }
 
+/* END Rinor Berisha. */
+/* BEGIN Lorand Pervizaj. */
+let marketSelectionRequest = 0;
+
 async function selectMarket(symbol) {
+    const requestNumber = ++marketSelectionRequest;
     showQuoteStatus('Loading ' + quotePairLabel(symbol) + '…', false);
 
     try {
         const quotes = await fetchQuotes([symbol]);
+        if (requestNumber !== marketSelectionRequest) return false;
 
         if (quotes.length === 0) {
             showQuoteStatus('No data returned for this pair.', true);
@@ -149,15 +155,18 @@ async function selectMarket(symbol) {
         selectedQuote = quotes[0];
         renderQuote(selectedQuote);
         showQuoteStatus('', false);
-        updateWatchlistButton();
-        updateCompareButton();
-        await loadPriceHistory(symbol);
-        return true;
+        if (typeof updateWatchlistButton === 'function') updateWatchlistButton();
+        if (typeof updateCompareButton === 'function') updateCompareButton();
+        const historyLoaded = await loadPriceHistory(symbol);
+        return historyLoaded !== false && requestNumber === marketSelectionRequest;
     } catch (error) {
+        if (requestNumber !== marketSelectionRequest) return false;
         showQuoteStatus(error.message, true);
         return false;
     }
 }
+/* END Lorand Pervizaj. */
+/* BEGIN Rinor Berisha. */
 
 async function refreshSelectedMarket() {
     if (selectedQuote === null) {
@@ -174,8 +183,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
     initOverview();
     initHistoryAndRefresh();
-    initWatchlistAndTheme();
-    initComparison();
+/* END Rinor Berisha. */
+/* BEGIN Lorand Pervizaj. */
+    if (typeof initWatchlistAndTheme === 'function') initWatchlistAndTheme();
+    if (typeof initComparison === 'function') initComparison();
+/* END Lorand Pervizaj. */
+/* BEGIN Rinor Berisha. */
 
     loadMarketOverview();
     selectMarket('BTCUSDT');

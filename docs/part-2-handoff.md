@@ -22,7 +22,7 @@ Open `practice/market-data.html` with VS Code Live Server. BTC loads on startup.
 3. Copy the `<section id="quote">` block into the detail column (`.col-12.col-lg-8`), above Lorand's `#history`.
 4. Riga's `#save-symbol` and Puhize's `#compare-symbol` go inside the empty `<div class="d-flex flex-wrap gap-2 mt-3 quote-actions">` at the bottom of the quote card, in that order, each in its own author markers.
 5. Do not copy the practice controls, `#practice-log`, the placeholder watchlist/comparison cards, or the preview script.
-6. Load `js/market-data.js` **last** with `defer`. Its `DOMContentLoaded` listener calls `initOverview()`, `initHistoryAndRefresh()`, `initWatchlistAndTheme()`, `initComparison()`, then `loadMarketOverview()` and `selectMarket('BTCUSDT')`. All four init functions must exist in the final page.
+6. Load `js/market-data.js` **last** with `defer`. Its `DOMContentLoaded` listener calls `initOverview()` and `initHistoryAndRefresh()`, then the watchlist/theme and comparison initializers when available, followed by `loadMarketOverview()` and `selectMarket('BTCUSDT')`. The root dashboard currently integrates Parts 1–3 without practice stubs; see [dashboard integration](dashboard-integration.md).
 
 Required DOM IDs: `main-nav`, `quote`, `quote-symbol`, `quote-price`, `quote-change`, `quote-high`, `quote-low`, `quote-time`, `quote-status`, `quote-refresh`.
 
@@ -38,7 +38,7 @@ Required DOM IDs: `main-nav`, `quote`, `quote-symbol`, `quote-price`, `quote-cha
 | `formatPrice(value)` | `60,049.61` · `0.05827` (up to 8 decimals below 1) · `—` when missing |
 | `formatPercent(value)` | `+1.20%` · `−0.80%` · `0.00%` · `—` when missing |
 
-Riga (`updateWatchlistButton`, `initWatchlistAndTheme`) and Puhize (`updateCompareButton`, `initComparison`) must provide those four names.
+Riga (`updateWatchlistButton`, `initWatchlistAndTheme`) and Puhize (`updateCompareButton`, `initComparison`) provide those four names when merging their parts. The current dashboard safely skips them until then. `selectMarket()` now ignores superseded responses and propagates a handled history failure as `false` for the refresh coordinator.
 
 ## Why invalid symbols are detected with `/ping`
 

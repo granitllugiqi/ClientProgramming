@@ -85,6 +85,6 @@ Part 3 scope check:
 - [x] Working standalone preview, live-data browser checks, and merge instructions.
 - [x] Reviewed authorship markers; no other source-code comments.
 
-The remaining step is the team merge: Riga places the markup into the shared page, Rinor connects his data helpers and startup, and the team verifies the refresh callbacks with its actual sections. Lorand's standalone deliverables are complete; the full dashboard's integration check remains open.
+Parts 1–3 are now connected in the root dashboard, including Rinor's actual helpers and startup. See [dashboard integration](dashboard-integration.md) for the December 2 checks. Watchlist and comparison refresh still need verification when Riga and Puhize merge their sections.
 
 Bring the two markup blocks, your script, and your scoped CSS to Puhize by **Thursday, December 3**, as set out in the team guide. Practice explaining the candle fields, exclusion of unfinished days, UTC formatting, request counter, and timer lifecycle.

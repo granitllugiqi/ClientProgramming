@@ -2,11 +2,11 @@
 
 A responsive market dashboard for **Client Programming · Group B · RIT Kosovo**. The project focuses on cryptocurrency pairs from Binance, letting users check prices, follow recent trends, save favourites, and compare assets in one page.
 
-**Status:** In development. Part 1 (search and popular pairs), Part 2 (navbar and selected quote) and Part 3 (history and auto-refresh) have working standalone previews. The full dashboard will be assembled as the other sections are completed.
+**Status:** Parts 1–3 now run together on the live dashboard: search, popular pairs, current quotes, seven-day history, and auto-refresh. Watchlist/theme (Part 4) and comparison/footer (Part 5) are still pending.
 
-### Dashboard preview (Parts 1–3 together)
+### Run the dashboard
 
-Open `practice/dashboard-preview.html` with **VS Code Live Server** to run search, popular pairs, the selected quote, history, and auto-refresh on one page in the final layout. Watchlist and comparison are placeholders until Parts 4 and 5 are added.
+Open the root `index.html` with **VS Code Live Server**, or visit the live link below. It loads the real Part 1–3 scripts directly. The `practice/` pages remain available for isolated development and are not loaded by the dashboard.
 
 ### Part 1 preview
 
@@ -22,9 +22,9 @@ Open `practice/history-refresh.html` with **VS Code Live Server** to test actual
 
 ## Live demo
 
-**Live website:** [https://granitllugiqi.github.io/ClientProgramming/]
+**Live website:** [Group B Market Tracker](https://granitllugiqi.github.io/ClientProgramming/)
 
-Currently links to Part 1 (symbol search and popular pairs) and Part 3 (history and auto-refresh). The Pages workflow supplies this entry page until the team adds the full dashboard's root `index.html`.
+GitHub Pages serves the root dashboard directly. The workflow checks that `index.html` exists before deploying.
 
 ## Planned features
 
@@ -57,7 +57,7 @@ The planned data source is the **Binance Public API**, using its public market-d
 
 The assignment permits stock **or** cryptocurrency support; this implementation focuses on crypto. It is a market-information project and does not support trading or wallet connections.
 
-## Placeholder repo structure
+## Project structure
 
 ```text
 ClientProgramming/
@@ -72,7 +72,7 @@ ClientProgramming/
 └── README.md
 ```
 
-Once the application files are added, open the project with a local static server, such as **VS Code Live Server**, and launch `index.html`. No build step or backend is planned.
+Use a local static server, such as **VS Code Live Server**, and launch `index.html`. No build step or backend is required. The Part 4 and Part 5 scripts listed above will be added by their owners; startup safely skips their initializers until available.
 
 ## Screenshots
 
