@@ -37,3 +37,28 @@
   outline-offset: 3px;
 }
 /* END Lorand Pervizaj. */
+
+/* BEGIN Granit Llugiqi. */
+.pair-button {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.pair-button:hover {
+    text-decoration: underline;
+    color: var(--bs-primary-text-emphasis);
+}
+
+#overview td.text-end,
+#overview th.text-end {
+    min-width: 8rem;
+}
+
+@media (max-width: 576px) {
+    #symbol-input,
+    #search-button {
+        padding-top: 0.75rem;
+        padding-bottom: 0.75rem;
+    }
+}
+/* END Granit Llugiqi. */
