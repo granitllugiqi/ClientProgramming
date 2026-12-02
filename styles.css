@@ -62,3 +62,27 @@
     }
 }
 /* END Granit Llugiqi. */
+
+/* BEGIN Rinor Berisha. */
+nav .navbar-brand {
+    letter-spacing: 0.02em;
+}
+
+#quote-price {
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+#quote-high,
+#quote-low {
+    display: inline-block;
+    min-width: 6rem;
+}
+
+@media (max-width: 576px) {
+    #quote-price {
+        font-size: 1.75rem;
+    }
+}
+/* END Rinor Berisha. */

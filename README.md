@@ -2,11 +2,15 @@
 
 A responsive market dashboard for **Client Programming · Group B · RIT Kosovo**. The project focuses on cryptocurrency pairs from Binance, letting users check prices, follow recent trends, save favourites, and compare assets in one page.
 
-**Status:** In development. Part 1 (search and popular pairs) and Part 3 (history and auto-refresh) have working standalone previews. The full dashboard will be assembled as the other sections are completed.
+**Status:** In development. Part 1 (search and popular pairs), Part 2 (navbar and selected quote) and Part 3 (history and auto-refresh) have working standalone previews. The full dashboard will be assembled as the other sections are completed.
 
 ### Part 1 preview
 
 Open `practice/market-overview.html` with **VS Code Live Server** to test symbol search, the popular pairs table, and the Gainers/Losers filter with live Binance data. See [Part 1 handoff](docs/part-1-handoff.md) for integration steps and test results.
+
+### Part 2 preview
+
+Open `practice/market-data.html` with **VS Code Live Server** to test the navbar, the selected quote card, and the error messages with live Binance data. See [Part 2 handoff](docs/part-2-handoff.md) for integration steps and test results.
 
 ### Part 3 preview
 
