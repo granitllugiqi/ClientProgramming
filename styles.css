@@ -86,3 +86,19 @@ nav .navbar-brand {
     }
 }
 /* END Rinor Berisha. */
+
+/* BEGIN Riga Sadiku. */
+#watchlist-items {
+  max-height: 22rem;
+  overflow-y: auto;
+}
+
+.watchlist-quote {
+  min-width: 6.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.watchlist-pair {
+  overflow-wrap: anywhere;
+}
+/* END Riga Sadiku. */
