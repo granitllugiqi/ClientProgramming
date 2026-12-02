@@ -55,7 +55,17 @@ jobs:
               <h1>Project previews</h1>
               <p>The full dashboard is in development. Explore the completed sections below.</p>
               <nav class="list-group" aria-label="Available project previews">
+          <!-- END Lorand Pervizaj. -->
+          <!-- BEGIN Granit Llugiqi. -->
+                <a class="list-group-item list-group-item-action p-3 fw-semibold" href="./practice/dashboard-preview.html">Dashboard preview · Parts 1–3 together</a>
+          <!-- END Granit Llugiqi. -->
+          <!-- BEGIN Lorand Pervizaj. -->
                 <a class="list-group-item list-group-item-action p-3" href="./practice/market-overview.html">Part 1 · Symbol search and popular pairs</a>
+          <!-- END Lorand Pervizaj. -->
+          <!-- BEGIN Granit Llugiqi. -->
+                <a class="list-group-item list-group-item-action p-3" href="./practice/market-data.html">Part 2 · Navbar and selected quote</a>
+          <!-- END Granit Llugiqi. -->
+          <!-- BEGIN Lorand Pervizaj. -->
                 <a class="list-group-item list-group-item-action p-3" href="./practice/history-refresh.html">Part 3 · History and auto-refresh</a>
               </nav>
             </main>
