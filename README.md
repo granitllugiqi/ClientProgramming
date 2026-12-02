@@ -14,7 +14,9 @@ Open `practice/history-refresh.html` with **VS Code Live Server** to test actual
 
 ## Live demo
 
-**Live website:** To be added after deployment and testing.
+**Live website:** [Project previews](https://granitllugiqi.github.io/ClientProgramming/)
+
+Currently links to Part 1 (symbol search and popular pairs) and Part 3 (history and auto-refresh). The Pages workflow supplies this entry page until the team adds the full dashboard's root `index.html`.
 
 ## Planned features
 
