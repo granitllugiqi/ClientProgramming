@@ -81,11 +81,37 @@ function pairLabel(symbol) {
     return symbol.substring(0, symbol.length - 4) + '/USDT';
 }
 
+function createCoinIcon(symbol) {
+    const folder = document.getElementById('overview').getAttribute('data-icon-folder');
+    const baseSymbol = symbol.substring(0, symbol.length - 4).toLowerCase();
+    const icon = document.createElement('img');
+    icon.src = folder + baseSymbol + '.svg';
+    icon.alt = '';
+    icon.width = 24;
+    icon.height = 24;
+    icon.className = 'rounded-circle coin-icon';
+    icon.addEventListener('error', function () {
+        icon.style.display = 'none';
+    });
+    return icon;
+}
+
+function createCoinLabel(symbol) {
+    const label = document.createElement('span');
+    label.className = 'd-inline-flex align-items-center gap-2';
+    const name = document.createElement('span');
+    name.className = 'coin-name';
+    name.textContent = pairLabel(symbol);
+    label.appendChild(createCoinIcon(symbol));
+    label.appendChild(name);
+    return label;
+}
+
 function createPairButton(symbol) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'btn btn-link p-0 pair-button';
-    button.textContent = pairLabel(symbol);
+    button.appendChild(createCoinLabel(symbol));
     button.addEventListener('click', function () {
         selectMarket(symbol);
     });
@@ -168,13 +194,20 @@ function showTopMover(elementId, quote, emptyText) {
     }
 
     const change = Number(quote.priceChangePercent);
+    const changeText = document.createElement('div');
     if (change > 0) {
-        element.textContent = pairLabel(quote.symbol) + ' ↑ ' + formatPercent(change);
+        changeText.textContent = '↑ ' + formatPercent(change);
         element.classList.add('text-success');
     } else {
-        element.textContent = pairLabel(quote.symbol) + ' ↓ ' + formatPercent(change);
+        changeText.textContent = '↓ ' + formatPercent(change);
         element.classList.add('text-danger');
     }
+
+    const coinLabel = createCoinLabel(quote.symbol);
+    coinLabel.classList.add('text-body');
+    element.textContent = '';
+    element.appendChild(coinLabel);
+    element.appendChild(changeText);
 }
 
 function renderTopMovers() {

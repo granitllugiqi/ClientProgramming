@@ -8,6 +8,7 @@ Assigned to **Granit Llugiqi**. Covers the Student 1 guide: the symbol search fo
 | --- | --- |
 | `js/market-overview.js` | Production code: search, input check, popular pairs table, filter, top movers |
 | `styles.css` | Part 1's marked block only (pair buttons, number columns, taller search on phones) |
+| `images/coins/*.svg` | Six coin icons (BTC, ETH, SOL, BNB, XRP, DOGE) from the cryptocurrency-icons project, CC0 1.0, stored locally |
 | `practice/market-overview.html` | Working preview and the source markup for the search form and `#overview` section |
 | `practice/market-overview-preview.js` | Temporary stand-ins for Rinor's `fetchQuotes`, `selectMarket`, `formatPrice`, `formatPercent` and startup. **Do not load in the final dashboard.** |
 
