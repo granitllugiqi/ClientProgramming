@@ -17,6 +17,9 @@
 <!-- BEGIN Riga Sadiku. -->
     <script defer src="js/watchlist-theme.js"></script>
 <!-- END Riga Sadiku. -->
+<!-- BEGIN Puhize Shillova. -->
+    <script defer src="js/market-comparison.js"></script>
+<!-- END Puhize Shillova. -->
 <!-- BEGIN Lorand Pervizaj. -->
     <script defer src="js/market-data.js"></script>
 </head>
@@ -191,6 +194,11 @@
 <!-- BEGIN Riga Sadiku. -->
                         <div class="d-flex flex-wrap gap-2 mt-3 quote-actions">
                             <button id="save-symbol" class="btn btn-sm btn-outline-secondary" type="button" disabled>Save to watchlist</button>
+<!-- END Riga Sadiku. -->
+<!-- BEGIN Puhize Shillova. -->
+                            <button id="compare-symbol" type="button" class="btn btn-sm btn-outline-secondary" disabled>Add to compare</button>
+<!-- END Puhize Shillova. -->
+<!-- BEGIN Riga Sadiku. -->
                         </div>
 <!-- END Riga Sadiku. -->
 <!-- BEGIN Rinor Berisha. -->
@@ -219,6 +227,29 @@
                     </div>
                 </section>
 <!-- END Lorand Pervizaj. -->
+<!-- BEGIN Puhize Shillova. -->
+                <section id="comparison" class="card shadow-sm mt-4">
+                    <div class="card-body p-3 p-md-4">
+                        <h2 class="h5 mb-1">Asset comparison</h2>
+                        <p class="small text-body-secondary mb-3">Compare selected Binance pairs in USDT</p>
+                        <p id="comparison-status" class="small text-body-secondary mb-2" role="status"></p>
+                        <div id="comparison-table" class="table-responsive d-none">
+                            <table class="table table-sm align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Pair</th>
+                                        <th scope="col" class="text-end">Price (USDT)</th>
+                                        <th scope="col" class="text-end">24h change (USDT)</th>
+                                        <th scope="col" class="text-end">24h change (%)</th>
+                                        <th scope="col" class="text-end">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="comparison-rows"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+<!-- END Puhize Shillova. -->
 <!-- BEGIN Granit Llugiqi. -->
             </div>
 <!-- END Granit Llugiqi. -->
@@ -243,6 +274,32 @@
 <!-- END Lorand Pervizaj. -->
 <!-- BEGIN Granit Llugiqi. -->
     </main>
+<!-- END Granit Llugiqi. -->
+<!-- BEGIN Puhize Shillova. -->
+    <footer id="group-footer" class="bg-body border-top py-4 mt-4">
+        <div class="container">
+            <div class="row g-3">
+                <div class="col-12 col-md-6">
+                    <h2 class="h6 mb-2">Group B · Client Programming</h2>
+                    <p class="mb-1">Real-Time Stock &amp; Crypto Tracker</p>
+                    <p class="mb-1">Instructor: Assoc. Prof. Dr. Ermir Rogova</p>
+                    <p class="mb-0 text-body-secondary">Market data from Binance</p>
+                </div>
+                <div class="col-12 col-md-6">
+                    <h2 class="h6 mb-2">Team members</h2>
+                    <ul class="list-unstyled mb-0">
+                        <li>Granit Llugiqi</li>
+                        <li>Lorand Pervizaj</li>
+                        <li>Riga Sadiku</li>
+                        <li>Rinor Berisha</li>
+                        <li>Puhize Shillova</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+<!-- END Puhize Shillova. -->
+<!-- BEGIN Granit Llugiqi. -->
 </body>
 </html>
 <!-- END Granit Llugiqi. -->
