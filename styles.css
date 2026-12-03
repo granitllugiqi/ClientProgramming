@@ -115,3 +115,28 @@ nav .navbar-brand {
   overflow-wrap: anywhere;
 }
 /* END Riga Sadiku. */
+/* BEGIN Puhize Shillova. */
+#comparison th,
+#comparison-rows td {
+    min-width: 7rem;
+    white-space: nowrap;
+}
+
+#comparison-status:empty {
+    display: none;
+}
+
+.compare-remove:hover {
+    color: var(--bs-white);
+    background-color: var(--bs-danger);
+}
+
+#group-footer {
+    font-size: 0.9rem;
+}
+
+#group-footer h2 {
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+/* END Puhize Shillova. */
