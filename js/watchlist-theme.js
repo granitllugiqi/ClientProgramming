@@ -10,10 +10,13 @@ function readWatchlistSymbols() {
     const savedSymbols = JSON.parse(localStorage.getItem(watchlistStorageKey));
 
     if (Array.isArray(savedSymbols)) {
-      const validSymbols = savedSymbols.filter((symbol) => {
-        return typeof symbol === "string" && /^[A-Z0-9]+$/.test(symbol);
-      });
-      return [...new Set(validSymbols)];
+      const validSymbols = [];
+      for (const symbol of savedSymbols) {
+        if (typeof symbol === "string" && isLettersAndDigits(symbol) && !validSymbols.includes(symbol)) {
+          validSymbols.push(symbol);
+        }
+      }
+      return validSymbols;
     }
   } catch (error) {
     console.warn("Could not read the saved watchlist.", error);
@@ -41,7 +44,7 @@ function saveWatchlistSetting(key, value) {
 function applyWatchlistTheme(theme) {
   document.documentElement.setAttribute("data-bs-theme", theme);
   const button = document.getElementById("theme-button");
-  button.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+  button.setAttribute("aria-pressed", String(theme === "dark"));
 }
 
 function initWatchlistAndTheme() {
@@ -109,7 +112,8 @@ function hasWatchlistPrices(quote) {
 }
 
 async function refreshWatchlist() {
-  const requestNumber = ++watchlistRefreshNumber;
+  watchlistRefreshNumber += 1;
+  const requestNumber = watchlistRefreshNumber;
   const requestedSymbols = watchlistSymbols.slice();
 
   if (requestedSymbols.length === 0) return true;
@@ -125,7 +129,11 @@ async function refreshWatchlist() {
       returnedSymbols.push(quote.symbol);
 
       const incomingTime = Number(quote.closeTime) || 0;
-      const cachedTime = Number(watchlistQuotes[quote.symbol]?.closeTime) || 0;
+      const cachedQuote = watchlistQuotes[quote.symbol];
+      let cachedTime = 0;
+      if (cachedQuote) {
+        cachedTime = Number(cachedQuote.closeTime) || 0;
+      }
       if (incomingTime >= cachedTime) {
         watchlistQuotes[quote.symbol] = quote;
       }
@@ -153,7 +161,7 @@ function renderWatchlist() {
   const isEmpty = watchlistSymbols.length === 0;
   const oldButtons = Array.from(list.querySelectorAll("button"));
   const focusedIndex = oldButtons.indexOf(document.activeElement);
-  list.replaceChildren();
+  list.textContent = "";
   status.hidden = !isEmpty;
 
   if (isEmpty) {
