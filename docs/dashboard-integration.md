@@ -1,4 +1,6 @@
-# Dashboard integration · Parts 1–3
+# Dashboard integration · All five parts
+
+**December 4 update:** watchlist/theme and comparison/footer are now merged. The dashboard loads all five feature scripts; the single timer refreshes the selected quote/history, overview, watchlist, and comparison. See [UI review](ui-review.md) for the final grid and current checks. The notes below record the original Parts 1–3 integration and handoff contract.
 
 The root `index.html` runs the real `market-overview.js`, `history-refresh.js`, and `market-data.js` scripts on one page. It loads no practice adapters or empty stand-in functions. GitHub Pages deploys this file directly instead of generating a preview selector.
 

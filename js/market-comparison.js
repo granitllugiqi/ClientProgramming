@@ -6,7 +6,9 @@ function formatPairLabel(symbol) {
     return symbol.replace("USDT", "") + "/USDT";
 }
 
-function createChangeCell(text, change) {
+/* END Puhize Shillova. */
+/* BEGIN Lorand Pervizaj. */
+function createComparisonChangeCell(text, change) {
     const cell = document.createElement("td");
     cell.classList.add("text-end");
 
@@ -23,6 +25,8 @@ function createChangeCell(text, change) {
 
     return cell;
 }
+/* END Lorand Pervizaj. */
+/* BEGIN Puhize Shillova. */
 
 function removeFromComparison(symbol) {
     const index = comparisonSymbols.indexOf(symbol);
@@ -39,7 +43,13 @@ function renderComparison() {
     const tableWrapper = document.getElementById("comparison-table");
     const status = document.getElementById("comparison-status");
 
-    rows.innerHTML = "";
+/* END Puhize Shillova. */
+/* BEGIN Lorand Pervizaj. */
+    rows.replaceChildren();
+    const count = document.getElementById("comparison-count");
+    if (count) count.textContent = comparisonSymbols.length + " / 5";
+/* END Lorand Pervizaj. */
+/* BEGIN Puhize Shillova. */
 
     if (comparisonSymbols.length === 0) {
         tableWrapper.classList.add("d-none");
@@ -73,8 +83,12 @@ function renderComparison() {
         } else if (change < 0) {
             changeText = "−" + changeText;
         }
-        row.appendChild(createChangeCell(changeText, change));
-        row.appendChild(createChangeCell(formatPercent(percent), percent));
+/* END Puhize Shillova. */
+/* BEGIN Lorand Pervizaj. */
+        row.appendChild(createComparisonChangeCell(changeText, change));
+        row.appendChild(createComparisonChangeCell(formatPercent(percent), percent));
+/* END Lorand Pervizaj. */
+/* BEGIN Puhize Shillova. */
 
         const actionCell = document.createElement("td");
         actionCell.classList.add("text-end");
@@ -109,11 +123,21 @@ function updateCompareButton() {
     } else {
         button.textContent = "Add to compare";
     }
+/* END Puhize Shillova. */
+/* BEGIN Lorand Pervizaj. */
+    if (comparisonSymbols.length >= 5 && !comparisonSymbols.includes(quote.symbol)) {
+        button.disabled = true;
+        button.textContent = "Comparison full (5)";
+    }
+/* END Lorand Pervizaj. */
+/* BEGIN Puhize Shillova. */
 }
 
+/* END Puhize Shillova. */
+/* BEGIN Lorand Pervizaj. */
 async function refreshComparison() {
     if (comparisonSymbols.length === 0) {
-        return;
+        return true;
     }
 
     const status = document.getElementById("comparison-status");
@@ -123,7 +147,7 @@ async function refreshComparison() {
 
         if (quotes.length === 0) {
             status.textContent = "No data returned. Showing last available comparison prices.";
-            return;
+            return false;
         }
 
         for (const quote of quotes) {
@@ -134,10 +158,14 @@ async function refreshComparison() {
 
         renderComparison();
         status.textContent = "";
+        return true;
     } catch (error) {
         status.textContent = "Showing last available comparison prices.";
+        return false;
     }
 }
+/* END Lorand Pervizaj. */
+/* BEGIN Puhize Shillova. */
 
 function initComparison() {
     const button = document.getElementById("compare-symbol");
@@ -152,6 +180,11 @@ function initComparison() {
             removeFromComparison(quote.symbol);
             return;
         }
+/* END Puhize Shillova. */
+/* BEGIN Lorand Pervizaj. */
+        if (comparisonSymbols.length >= 5) return;
+/* END Lorand Pervizaj. */
+/* BEGIN Puhize Shillova. */
 
         comparisonSymbols.push(quote.symbol);
         comparisonQuotes[quote.symbol] = quote;

@@ -1,12 +1,12 @@
-# Real-Time Stock & Crypto Tracker
+# Bitrack · Real-Time Stock & Crypto Tracker
 
 A responsive market dashboard for **Client Programming · Group B · RIT Kosovo**. The project focuses on cryptocurrency pairs from Binance, letting users check prices, follow recent trends, save favourites, and compare assets in one page.
 
-**Status:** Parts 1–3 now run together on the live dashboard: search, popular pairs, current quotes, seven-day history, and auto-refresh. Watchlist/theme (Part 4) and comparison/footer (Part 5) are still pending.
+**Status:** All five parts are integrated: search, popular pairs, current quotes, seven-day history, auto-refresh, saved watchlist, dark mode, asset comparison, and team footer. See [UI review](docs/ui-review.md) for the layout improvements and verification notes.
 
 ### Run the dashboard
 
-Open the root `index.html` with **VS Code Live Server**, or visit the live link below. It loads the real Part 1–3 scripts directly. The `practice/` pages remain available for isolated development and are not loaded by the dashboard.
+Open the root `index.html` with **VS Code Live Server**, or visit the live link below. It loads all five feature scripts directly. The `practice/` pages remain available for isolated development and are not loaded by the dashboard.
 
 ### Part 1 preview
 
@@ -26,7 +26,7 @@ Open `practice/history-refresh.html` with **VS Code Live Server** to test actual
 
 GitHub Pages serves the root dashboard directly. The workflow checks that `index.html` exists before deploying.
 
-## Planned features
+## Features
 
 - Search by symbol or select a popular pair, such as BTC/USDT or ETH/USDT.
 - View the current price, 24-hour change in value and percentage, daily high and low, and update time.
@@ -72,7 +72,7 @@ ClientProgramming/
 └── README.md
 ```
 
-Use a local static server, such as **VS Code Live Server**, and launch `index.html`. No build step or backend is required. The Part 4 and Part 5 scripts listed above will be added by their owners; startup safely skips their initializers until available.
+Use a local static server, such as **VS Code Live Server**, and launch `index.html`. No build step or backend is required. `theme-init.js` restores the saved theme before the page renders; `interface.js` handles navigation feedback and closing the mobile menu.
 
 ## Screenshots
 

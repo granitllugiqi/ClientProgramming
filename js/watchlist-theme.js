@@ -151,6 +151,12 @@ function renderWatchlist() {
   const list = document.getElementById("watchlist-items");
   const status = document.getElementById("watchlist-status");
   const isEmpty = watchlistSymbols.length === 0;
+/* END Riga Sadiku. */
+/* BEGIN Lorand Pervizaj. */
+  const count = document.getElementById("watchlist-count");
+  if (count) count.textContent = watchlistSymbols.length;
+/* END Lorand Pervizaj. */
+/* BEGIN Riga Sadiku. */
   const oldButtons = Array.from(list.querySelectorAll("button"));
   const focusedIndex = oldButtons.indexOf(document.activeElement);
   list.replaceChildren();

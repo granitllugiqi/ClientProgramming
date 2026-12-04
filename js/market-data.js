@@ -139,8 +139,23 @@ function getSelectedQuote() {
 /* BEGIN Lorand Pervizaj. */
 let marketSelectionRequest = 0;
 
+function setMarketLoading(loading) {
+    const quoteCard = document.getElementById('quote');
+    quoteCard.classList.toggle('is-loading', loading);
+    quoteCard.setAttribute('aria-busy', String(loading));
+    ['search-button', 'quote-refresh', 'save-symbol', 'compare-symbol'].forEach(function (id) {
+        const button = document.getElementById(id);
+        if (button) button.disabled = loading;
+    });
+    if (!loading) {
+        if (typeof updateWatchlistButton === 'function') updateWatchlistButton();
+        if (typeof updateCompareButton === 'function') updateCompareButton();
+    }
+}
+
 async function selectMarket(symbol) {
     const requestNumber = ++marketSelectionRequest;
+    setMarketLoading(true);
     showQuoteStatus('Loading ' + quotePairLabel(symbol) + '…', false);
 
     try {
@@ -163,6 +178,8 @@ async function selectMarket(symbol) {
         if (requestNumber !== marketSelectionRequest) return false;
         showQuoteStatus(error.message, true);
         return false;
+    } finally {
+        if (requestNumber === marketSelectionRequest) setMarketLoading(false);
     }
 }
 /* END Lorand Pervizaj. */

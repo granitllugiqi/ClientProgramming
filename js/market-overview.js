@@ -172,7 +172,13 @@ function renderOverview() {
             row.appendChild(pairCell);
             row.appendChild(createNumberCell(formatPrice(quote.lastPrice)));
             row.appendChild(createChangeCell(quote.priceChangePercent));
-            row.appendChild(createNumberCell(formatPrice(quote.quoteVolume)));
+/* END Granit Llugiqi. */
+/* BEGIN Lorand Pervizaj. */
+            const volumeCell = createNumberCell(formatPrice(quote.quoteVolume));
+            volumeCell.classList.add('market-volume-cell');
+            row.appendChild(volumeCell);
+/* END Lorand Pervizaj. */
+/* BEGIN Granit Llugiqi. */
 
             overviewRows.appendChild(row);
             shownRows = shownRows + 1;
