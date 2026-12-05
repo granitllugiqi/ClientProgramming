@@ -108,12 +108,7 @@
           </ul>
           <!-- END Rinor Berisha. -->
           <!-- BEGIN Riga Sadiku. -->
-          <button
-            id="theme-button"
-            class="btn btn-sm btn-outline-secondary"
-            type="button"
-            aria-pressed="false"
-          >
+          <button id="theme-button" class="btn btn-sm btn-outline-secondary" type="button" aria-pressed="false">
             Dark mode
           </button>
           <!-- END Riga Sadiku. -->
@@ -259,12 +254,7 @@
               <!-- END Rinor Berisha. -->
               <!-- BEGIN Riga Sadiku. -->
               <div class="d-flex flex-wrap gap-2 mt-3 quote-actions">
-                <button
-                  id="save-symbol"
-                  class="btn btn-sm btn-outline-secondary"
-                  type="button"
-                  disabled
-                >
+                <button id="save-symbol" class="btn btn-sm btn-outline-secondary" type="button" disabled>
                   Save to watchlist
                 </button>
                 <!-- END Riga Sadiku. -->
@@ -295,30 +285,29 @@
         <div class="col-12 col-lg-4">
           <!-- END Lorand Pervizaj. -->
           <!-- BEGIN Riga Sadiku. -->
-          <section
-            id="watchlist"
-            class="card h-100"
-            aria-labelledby="watchlist-title"
-          >
+          <section id="watchlist" class="card h-100" aria-labelledby="watchlist-title">
             <div class="card-body p-3 p-md-4">
               <h2 id="watchlist-title" class="h5 mb-3 d-flex align-items-center gap-2" tabindex="-1">
                 Watchlist
                 <span id="watchlist-count" class="badge text-bg-secondary">0</span>
               </h2>
-              <p
-                id="watchlist-status"
-                class="small text-body-secondary mb-0"
-                role="status"
-              >
+              <p id="watchlist-status" class="small text-body-secondary mb-0" role="status">
                 Save an asset from the quote card to start your watchlist.
               </p>
-              <p
-                id="watchlist-error"
-                class="alert alert-danger small mb-2"
-                role="alert"
-                hidden
-              ></p>
+              <p id="watchlist-error" class="alert alert-danger small mb-2" role="alert" hidden>
+                Could not update watchlist prices.
+              </p>
               <ul id="watchlist-items" class="list-group list-group-flush"></ul>
+              <template id="watchlist-row">
+                <li class="list-group-item px-0 d-flex flex-wrap align-items-center gap-2">
+                  <button type="button" class="watchlist-pair btn btn-link p-0 fw-semibold text-start"></button>
+                  <div class="watchlist-quote ms-auto text-end">
+                    <div class="watchlist-price small fw-semibold"></div>
+                    <div class="watchlist-change small text-body-secondary" hidden><span class="visually-hidden">24-hour change: </span></div>
+                  </div>
+                  <button type="button" class="watchlist-remove btn btn-sm btn-outline-secondary">Remove</button>
+                </li>
+              </template>
             </div>
           </section>
           <!-- END Riga Sadiku. -->
