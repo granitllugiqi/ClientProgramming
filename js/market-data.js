@@ -186,10 +186,11 @@ async function selectMarket(symbol) {
 /* BEGIN Rinor Berisha. */
 
 async function refreshSelectedMarket() {
-    if (selectedQuote === null) {
-        return false;
-    }
-    return await selectMarket(selectedQuote.symbol);
+/* END Rinor Berisha. */
+/* BEGIN Riga Sadiku. */
+    return selectMarket(selectedQuote === null ? 'BTCUSDT' : selectedQuote.symbol);
+/* END Riga Sadiku. */
+/* BEGIN Rinor Berisha. */
 }
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -208,6 +209,10 @@ document.addEventListener('DOMContentLoaded', function () {
 /* BEGIN Rinor Berisha. */
 
     loadMarketOverview();
-    selectMarket('BTCUSDT');
+/* END Rinor Berisha. */
+/* BEGIN Riga Sadiku. */
+    refreshSelectedMarket();
+/* END Riga Sadiku. */
+/* BEGIN Rinor Berisha. */
 });
 /* END Rinor Berisha. */
