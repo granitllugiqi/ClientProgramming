@@ -4,6 +4,7 @@ const watchlistThemeKey = "group-b-theme";
 const watchlistQuotes = {};
 let watchlistSymbols = [];
 let watchlistRefreshNumber = 0;
+let watchlistLoading = false;
 
 function readWatchlistSymbols() {
   try {
@@ -25,14 +26,6 @@ function readWatchlistSymbols() {
   return [];
 }
 
-function readWatchlistTheme() {
-  try {
-    return localStorage.getItem(watchlistThemeKey) === "dark" ? "dark" : "light";
-  } catch (error) {
-    return "light";
-  }
-}
-
 function saveWatchlistSetting(key, value) {
   try {
     localStorage.setItem(key, value);
@@ -49,7 +42,7 @@ function applyWatchlistTheme(theme) {
 
 function initWatchlistAndTheme() {
   watchlistSymbols = readWatchlistSymbols();
-  applyWatchlistTheme(readWatchlistTheme());
+  applyWatchlistTheme(document.documentElement.getAttribute("data-bs-theme"));
 
   document.getElementById("theme-button").addEventListener("click", () => {
     const currentTheme = document.documentElement.getAttribute("data-bs-theme");
@@ -60,8 +53,8 @@ function initWatchlistAndTheme() {
 
   document.getElementById("save-symbol").addEventListener("click", toggleSelectedWatchlistSymbol);
   updateWatchlistButton();
-  renderWatchlist();
-  refreshWatchlist();
+  if (watchlistSymbols.length === 0) renderWatchlist();
+  else refreshWatchlist();
 }
 
 function updateWatchlistButton() {
@@ -116,8 +109,13 @@ async function refreshWatchlist() {
   const requestNumber = watchlistRefreshNumber;
   const requestedSymbols = watchlistSymbols.slice();
 
-  if (requestedSymbols.length === 0) return true;
+  watchlistLoading = requestedSymbols.length > 0;
+  if (!watchlistLoading) return true;
 
+  setWatchlistPriceError(false);
+  if (requestedSymbols.some((symbol) => !watchlistQuotes[symbol])) renderWatchlist();
+
+  let missingPrices;
   try {
     const quotes = await fetchQuotes(requestedSymbols);
     if (requestNumber !== watchlistRefreshNumber) return true;
@@ -130,29 +128,23 @@ async function refreshWatchlist() {
 
       const incomingTime = Number(quote.closeTime) || 0;
       const cachedQuote = watchlistQuotes[quote.symbol];
-      let cachedTime = 0;
-      if (cachedQuote) {
-        cachedTime = Number(cachedQuote.closeTime) || 0;
-      }
+      const cachedTime = cachedQuote ? Number(cachedQuote.closeTime) || 0 : 0;
       if (incomingTime >= cachedTime) {
         watchlistQuotes[quote.symbol] = quote;
       }
     }
 
-    renderWatchlist();
-    const missingPrices = requestedSymbols.some((symbol) => {
+    missingPrices = requestedSymbols.some((symbol) => {
       return watchlistSymbols.includes(symbol) && !returnedSymbols.includes(symbol);
     });
-    setWatchlistPriceError(missingPrices);
-    return !missingPrices;
   } catch (error) {
-    const stillWatching = requestedSymbols.some((symbol) => watchlistSymbols.includes(symbol));
-    if (requestNumber === watchlistRefreshNumber && stillWatching) {
-      setWatchlistPriceError(true);
-      return false;
-    }
-    return true;
+    if (requestNumber !== watchlistRefreshNumber) return true;
+    missingPrices = requestedSymbols.some((symbol) => watchlistSymbols.includes(symbol));
   }
+  watchlistLoading = false;
+  setWatchlistPriceError(missingPrices);
+  renderWatchlist();
+  return !missingPrices;
 }
 
 function renderWatchlist() {
@@ -202,7 +194,8 @@ function createWatchlistItem(symbol) {
   stats.className = "watchlist-quote ms-auto text-end";
   const price = document.createElement("div");
   price.className = "small fw-semibold";
-  price.textContent = quote ? `${formatPrice(quote.lastPrice)} USDT` : "Price unavailable";
+  price.textContent = watchlistLoading ? "Loading price…" : "Price unavailable";
+  if (quote) price.textContent = `${formatPrice(quote.lastPrice)} USDT`;
   stats.appendChild(price);
 
   if (quote) {
