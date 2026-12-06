@@ -36,8 +36,12 @@ function saveWatchlistSetting(key, value) {
 
 function applyWatchlistTheme(theme) {
   document.documentElement.setAttribute("data-bs-theme", theme);
-  const button = document.getElementById("theme-button");
-  button.setAttribute("aria-pressed", String(theme === "dark"));
+  const isDark = theme === "dark";
+  const icon = document.getElementById("theme-icon");
+  const label = document.getElementById("theme-label");
+
+  icon.className = isDark ? "bi bi-sun me-1" : "bi bi-moon-stars me-1";
+  label.textContent = isDark ? "Light mode" : "Dark mode";
 }
 
 function initWatchlistAndTheme() {
