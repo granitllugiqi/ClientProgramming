@@ -220,7 +220,11 @@ function createWatchlistItem(symbol) {
 
   const removeButton = document.createElement("button");
   removeButton.type = "button";
-  removeButton.className = "btn btn-sm btn-outline-secondary";
+/* END Riga Sadiku. */
+/* BEGIN Granit Llugiqi. */
+  removeButton.className = "btn btn-sm btn-outline-danger compare-remove";
+/* END Granit Llugiqi. */
+/* BEGIN Riga Sadiku. */
   removeButton.textContent = "Remove";
   removeButton.setAttribute("aria-label", `Remove ${label}`);
   removeButton.addEventListener("click", () => removeWatchlistSymbol(symbol));
