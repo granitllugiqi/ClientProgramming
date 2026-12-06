@@ -1,9 +1,68 @@
 /* BEGIN Lorand Pervizaj. */
-let historyRequestNumber = 0;
-let historyDisplayedSymbol = "";
-let historyRefreshTimer = null;
-let historyRefreshBusy = false;
-let historyControlsReady = false;
+let latestHistoryRequest = 0;
+let displayedSymbol = "";
+let refreshTimer = null;
+let isRefreshing = false;
+let controlsInitialized = false;
+
+function normalizeHistorySymbol(symbol) {
+  let normalizedSymbol = "";
+  if (typeof symbol === "string") {
+    normalizedSymbol = symbol.trim().toUpperCase();
+  }
+  if (!/^[A-Z0-9]{2,20}USDT$/.test(normalizedSymbol)) {
+    throw new Error("Select a valid USDT pair to view its history.");
+  }
+  return normalizedSymbol;
+}
+
+function isValidCandle(openTime, closeTime, closePrice, now) {
+  const validOpenTime =
+    Number.isFinite(openTime) &&
+    openTime > 0 &&
+    !Number.isNaN(new Date(openTime).getTime());
+  const validCloseTime =
+    Number.isFinite(closeTime) && closeTime >= openTime && closeTime < now;
+  const validPrice = Number.isFinite(closePrice) && closePrice > 0;
+  return validOpenTime && validCloseTime && validPrice;
+}
+
+function getCompletedDays(candles) {
+  if (!Array.isArray(candles)) {
+    throw new Error("The provider returned an invalid history response.");
+  }
+
+  const now = Date.now();
+  const completedDays = [];
+  const seenDates = new Set();
+
+  for (const candle of candles) {
+    if (!Array.isArray(candle)) {
+      continue;
+    }
+    const openTime = Number(candle[0]);
+    const closePrice = Number(candle[4]);
+    const closeTime = Number(candle[6]);
+    if (!isValidCandle(openTime, closeTime, closePrice, now)) {
+      continue;
+    }
+
+    const date = new Date(openTime).toISOString().slice(0, 10);
+    if (seenDates.has(date)) {
+      continue;
+    }
+    seenDates.add(date);
+    completedDays.push({ date, openTime, closePrice });
+  }
+
+  completedDays.sort((first, second) => second.openTime - first.openTime);
+  const historyDays = completedDays.slice(0, 7);
+  if (historyDays.length === 0) {
+    throw new Error("No historical data returned for this pair.");
+  }
+
+  return historyDays;
+}
 
 function setHistoryMessage(message, isError = false) {
   const historyStatus = document.getElementById("history-status");
@@ -14,24 +73,38 @@ function setHistoryMessage(message, isError = false) {
   historyStatus.setAttribute("role", isError ? "alert" : "status");
 }
 
+function renderHistoryTable(days) {
+  const historyRows = document.getElementById("history-rows");
+  historyRows.replaceChildren();
+  for (const day of days) {
+    const row = document.createElement("tr");
+    const dateCell = document.createElement("th");
+    const priceCell = document.createElement("td");
+    dateCell.scope = "row";
+    dateCell.className = "fw-normal";
+    dateCell.textContent = day.date;
+    priceCell.className = "text-end";
+    priceCell.textContent = formatPrice(day.closePrice);
+    row.append(dateCell, priceCell);
+    historyRows.appendChild(row);
+  }
+}
+
 async function loadPriceHistory(symbol) {
-  const requestNumber = ++historyRequestNumber;
+  const requestNumber = ++latestHistoryRequest;
   const historyRows = document.getElementById("history-rows");
   const historyCard = document.getElementById("history");
   const historyTitle = document.getElementById("history-title");
-  const normalizedSymbol =
-    typeof symbol === "string" ? symbol.trim().toUpperCase() : "";
+  let normalizedSymbol = "";
 
-  if (normalizedSymbol !== historyDisplayedSymbol) {
-    historyRows.replaceChildren();
-    historyDisplayedSymbol = "";
-  }
   historyTitle.textContent = "7-day price history";
   historyCard.setAttribute("aria-busy", "true");
 
   try {
-    if (!/^[A-Z0-9]{2,20}USDT$/.test(normalizedSymbol)) {
-      throw new Error("Select a valid USDT pair to view its history.");
+    normalizedSymbol = normalizeHistorySymbol(symbol);
+    if (normalizedSymbol !== displayedSymbol) {
+      historyRows.replaceChildren();
+      displayedSymbol = "";
     }
     historyTitle.textContent += " · " + formatPairLabel(normalizedSymbol);
     setHistoryMessage("Loading history…");
@@ -40,88 +113,39 @@ async function loadPriceHistory(symbol) {
         encodeURIComponent(normalizedSymbol) +
         "&interval=1d&limit=8",
     );
-    if (requestNumber !== historyRequestNumber) {
+    if (requestNumber !== latestHistoryRequest) {
       return false;
     }
-    if (!Array.isArray(candles)) {
-      throw new Error("The provider returned an invalid history response.");
-    }
+    const historyDays = getCompletedDays(candles);
+    renderHistoryTable(historyDays);
 
-    const currentTimestamp = Date.now();
-    const completedDays = [];
-    const seenDates = new Set();
-
-    for (const candle of candles) {
-      if (!Array.isArray(candle)) {
-        continue;
-      }
-      const openTime = Number(candle[0]);
-      const closePrice = Number(candle[4]);
-      const closeTime = Number(candle[6]);
-      if (
-        !Number.isFinite(openTime) ||
-        openTime <= 0 ||
-        !Number.isFinite(closeTime) ||
-        closeTime < openTime ||
-        closeTime >= currentTimestamp ||
-        !Number.isFinite(closePrice) ||
-        closePrice <= 0 ||
-        Number.isNaN(new Date(openTime).getTime())
-      ) {
-        continue;
-      }
-
-      const date = new Date(openTime).toISOString().slice(0, 10);
-      if (seenDates.has(date)) {
-        continue;
-      }
-      seenDates.add(date);
-      completedDays.push({ date, openTime, closePrice });
-    }
-
-    completedDays.sort((first, second) => second.openTime - first.openTime);
-    const historyDays = completedDays.slice(0, 7);
-    if (historyDays.length === 0) {
-      throw new Error("No historical data returned for this pair.");
-    }
-
-    historyRows.replaceChildren();
-    for (const day of historyDays) {
-      const row = document.createElement("tr");
-      const dateCell = document.createElement("th");
-      const priceCell = document.createElement("td");
-      dateCell.scope = "row";
-      dateCell.className = "fw-normal";
-      dateCell.textContent = day.date;
-      priceCell.className = "text-end";
-      priceCell.textContent = formatPrice(day.closePrice);
-      row.append(dateCell, priceCell);
-      historyRows.appendChild(row);
-    }
-
-    historyDisplayedSymbol = normalizedSymbol;
+    displayedSymbol = normalizedSymbol;
     setHistoryMessage(
-      `Showing ${historyDays.length} completed day${historyDays.length === 1 ? "" : "s"}. ` +
+      `Completed days: ${historyDays.length}. ` +
         `Updated ${new Date().toLocaleTimeString()}. Today's unfinished candle is excluded.`,
     );
     return true;
   } catch (error) {
-    if (requestNumber !== historyRequestNumber) {
+    if (requestNumber !== latestHistoryRequest) {
       return false;
     }
+    if (normalizedSymbol !== displayedSymbol) {
+      historyRows.replaceChildren();
+      displayedSymbol = "";
+    }
     const retained =
-      historyDisplayedSymbol === normalizedSymbol &&
-      historyRows.children.length > 0;
-    setHistoryMessage(
-      (retained ? "Showing last available history. " : "") +
-        (error instanceof Error
-          ? error.message
-          : "Could not load price history."),
-      true,
-    );
+      displayedSymbol === normalizedSymbol && historyRows.children.length > 0;
+    let message = "Could not load price history.";
+    if (error instanceof Error) {
+      message = error.message;
+    }
+    if (retained) {
+      message = "Showing last available history. " + message;
+    }
+    setHistoryMessage(message, true);
     return false;
   } finally {
-    if (requestNumber === historyRequestNumber) {
+    if (requestNumber === latestHistoryRequest) {
       historyCard.removeAttribute("aria-busy");
     }
   }
@@ -136,28 +160,28 @@ function setRefreshMessage(message, isError = false) {
 }
 
 async function refreshDashboard() {
-  if (historyRefreshBusy) {
+  if (isRefreshing) {
     return false;
   }
-  historyRefreshBusy = true;
+  isRefreshing = true;
   setRefreshMessage("Refreshing dashboard sections…");
-  const dashboardSections = [
+  const sections = [
     { name: "Selected quote", refresh: refreshSelectedMarket },
     { name: "Overview", refresh: loadMarketOverview },
     { name: "Watchlist", refresh: refreshWatchlist },
     { name: "Comparison", refresh: refreshComparison },
   ];
   try {
-    const refreshResults = await Promise.allSettled(
-      dashboardSections.map(async (section) => section.refresh()),
+    const results = await Promise.allSettled(
+      sections.map(async (section) => section.refresh()),
     );
-    const failedSections = dashboardSections.filter(
+    const failedSections = sections.filter(
       (section, sectionIndex) =>
-        refreshResults[sectionIndex].status === "rejected" ||
-        refreshResults[sectionIndex].value === false,
+        results[sectionIndex].status === "rejected" ||
+        results[sectionIndex].value === false,
     );
     const refreshStatusPrefix =
-      historyRefreshTimer === null ? "Auto-refresh paused. " : "";
+      refreshTimer === null ? "Auto-refresh paused. " : "";
     let message = `${refreshStatusPrefix}Last refresh cycle finished at ${new Date().toLocaleTimeString()}.`;
     if (failedSections.length) {
       message += ` Could not refresh: ${failedSections.map((section) => section.name).join(", ")}.`;
@@ -165,13 +189,13 @@ async function refreshDashboard() {
     setRefreshMessage(message, failedSections.length > 0);
     return failedSections.length === 0;
   } finally {
-    historyRefreshBusy = false;
+    isRefreshing = false;
   }
 }
 
 function stopHistoryAutoRefresh() {
-  clearInterval(historyRefreshTimer);
-  historyRefreshTimer = null;
+  clearInterval(refreshTimer);
+  refreshTimer = null;
   const autoRefreshButton = document.getElementById("auto-refresh");
   if (autoRefreshButton) {
     autoRefreshButton.textContent = "Start auto-refresh";
@@ -183,31 +207,26 @@ function stopHistoryAutoRefresh() {
 }
 
 function startHistoryAutoRefresh() {
-  const refreshIntervalMinutes = Number(
+  const intervalMinutes = Number(
     document.getElementById("refresh-minutes").value,
   );
   stopHistoryAutoRefresh();
-  if (![1, 2, 5, 10].includes(refreshIntervalMinutes)) {
+  if (![1, 2, 5, 10].includes(intervalMinutes)) {
     setRefreshMessage(
       "Choose a refresh interval of 1, 2, 5, or 10 minutes.",
       true,
     );
     return;
   }
-  historyRefreshTimer = setInterval(
-    refreshDashboard,
-    refreshIntervalMinutes * 60 * 1000,
-  );
+  refreshTimer = setInterval(refreshDashboard, intervalMinutes * 60 * 1000);
   const autoRefreshButton = document.getElementById("auto-refresh");
   autoRefreshButton.textContent = "Stop auto-refresh";
   autoRefreshButton.setAttribute("aria-pressed", "true");
-  setRefreshMessage(
-    `Refreshing every ${refreshIntervalMinutes} minute${refreshIntervalMinutes === 1 ? "" : "s"}.`,
-  );
+  setRefreshMessage(`Auto-refresh interval: ${intervalMinutes} min.`);
 }
 
 function initHistoryAndRefresh() {
-  if (historyControlsReady) {
+  if (controlsInitialized) {
     return;
   }
   const autoRefreshButton = document.getElementById("auto-refresh");
@@ -219,17 +238,17 @@ function initHistoryAndRefresh() {
   ) {
     return;
   }
-  historyControlsReady = true;
+  controlsInitialized = true;
   stopHistoryAutoRefresh();
   autoRefreshButton.addEventListener("click", () => {
-    if (historyRefreshTimer === null) {
+    if (refreshTimer === null) {
       startHistoryAutoRefresh();
     } else {
       stopHistoryAutoRefresh();
     }
   });
   refreshIntervalSelect.addEventListener("change", () => {
-    if (historyRefreshTimer !== null) {
+    if (refreshTimer !== null) {
       startHistoryAutoRefresh();
     }
   });
