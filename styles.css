@@ -1,21 +1,9 @@
 /* BEGIN Lorand Pervizaj. */
-#history .table-responsive {
-  position: relative;
-  max-height: 28rem;
-  overflow-y: auto;
-}
-
-#history th,
-#history td {
-  padding: 0.8rem 1rem;
-  font-variant-numeric: tabular-nums;
-}
-
 #history thead th {
   position: sticky;
   top: 0;
   z-index: 1;
-  background-color: var(--bs-tertiary-bg);
+  padding: 0.8rem 0.75rem;
 }
 
 #history-status,
@@ -31,11 +19,6 @@
   min-height: 2.375rem;
 }
 
-#history :focus-visible,
-.history-refresh-controls :focus-visible {
-  outline: 3px solid var(--bs-primary);
-  outline-offset: 3px;
-}
 /* END Lorand Pervizaj. */
 
 /* BEGIN Granit Llugiqi. */
@@ -56,12 +39,6 @@
   flex-shrink: 0;
 }
 
-#overview td.text-end,
-#overview th.text-end {
-  min-width: 8rem;
-  font-variant-numeric: tabular-nums;
-}
-
 #top-gainer,
 #top-loser {
   font-variant-numeric: tabular-nums;
@@ -78,6 +55,11 @@
 .market-mood .progress {
   height: 0.5rem;
   background-color: var(--bs-secondary-bg);
+}
+
+#market-mood-up,
+#market-mood-down {
+  width: 0;
 }
 
 .search-shortcut kbd {
@@ -137,12 +119,7 @@
 /* END Granit Llugiqi. */
 
 /* BEGIN Rinor Berisha. */
-nav .navbar-brand {
-  letter-spacing: 0.02em;
-}
-
 #quote-price {
-  font-size: 2.25rem;
   font-weight: 700;
   line-height: 1.1;
 }
@@ -153,11 +130,6 @@ nav .navbar-brand {
   min-width: 6rem;
 }
 
-@media (max-width: 576px) {
-  #quote-price {
-    font-size: 1.75rem;
-  }
-}
 /* END Rinor Berisha. */
 
 /* BEGIN Riga Sadiku. */
@@ -178,7 +150,6 @@ nav .navbar-brand {
 /* BEGIN Puhize Shillova. */
 #comparison th,
 #comparison-rows td {
-  min-width: 7rem;
   white-space: nowrap;
 }
 
@@ -191,10 +162,6 @@ nav .navbar-brand {
   background-color: var(--bs-danger);
 }
 
-#group-footer {
-  font-size: 0.9rem;
-}
-
 #group-footer h2 {
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -203,8 +170,8 @@ nav .navbar-brand {
 
 /* BEGIN Lorand Pervizaj. */
 :root {
-  --bs-body-font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    sans-serif;
+  --bs-body-font-family:
+    Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --bs-body-color: #172033;
   --bs-body-color-rgb: 23, 32, 51;
   --bs-tertiary-bg: #f4f6fa;
@@ -246,7 +213,7 @@ body {
 }
 .navbar-brand {
   font-size: 1.3rem;
-  letter-spacing: -0.04em !important;
+  letter-spacing: -0.04em;
 }
 .navbar-nav {
   gap: 0.25rem;
@@ -406,16 +373,8 @@ select:focus-visible,
   line-height: 1.6;
   font-size: 0.8rem;
 }
-#history .table-responsive {
-  max-height: none;
-}
-#history th,
-#history td {
-  padding: 0.8rem 0.75rem;
-}
-#comparison {
-  margin-bottom: 0;
-}
+/* END Lorand Pervizaj. */
+/* BEGIN Puhize Shillova. */
 #comparison th,
 #comparison-rows td {
   min-width: 6rem;
@@ -423,10 +382,14 @@ select:focus-visible,
 #comparison .compare-remove {
   min-height: 2rem;
 }
+/* END Puhize Shillova. */
+/* BEGIN Lorand Pervizaj. */
 .data-note {
   line-height: 1.7;
   font-size: 0.75rem;
 }
+/* END Lorand Pervizaj. */
+/* BEGIN Puhize Shillova. */
 #group-footer {
   color: var(--bs-secondary-color);
   font-size: 0.8rem;
@@ -437,6 +400,8 @@ select:focus-visible,
 .team-list li {
   line-height: 1.8;
 }
+/* END Puhize Shillova. */
+/* BEGIN Lorand Pervizaj. */
 .skip-link {
   position: fixed;
   top: -5rem;
@@ -483,6 +448,8 @@ select:focus-visible,
   #overview .pair-button {
     font-size: 0.78rem;
   }
+  /* END Lorand Pervizaj. */
+  /* BEGIN Puhize Shillova. */
   #comparison thead th:first-child,
   #comparison tbody th {
     position: sticky;
@@ -490,6 +457,8 @@ select:focus-visible,
     z-index: 1;
     background: var(--bs-body-bg);
   }
+  /* END Puhize Shillova. */
+  /* BEGIN Lorand Pervizaj. */
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -49,7 +49,7 @@ Green and red are **only** for price movement, so they stand out. Use Bootstrap 
 - Size: **24px** in tables and lists, **40px** in the quote card header. Always round: `class="rounded-circle"`.
 - The coin's name is always written next to the icon, so the icon gets `alt=""` (it is decoration).
 - Only the six popular pairs have icons. For any other coin, hide the image when it fails to load (`error` event, the same idea as the `load` event in Lab 02).
-- Path from JavaScript: `'images/coins/' + base.toLowerCase() + '.svg'`. The practice pages sit in `practice/`, so they set a different folder (`../images/coins/`).
+- Path from JavaScript: `'images/coins/' + base.toLowerCase() + '.svg'`.
 
 ## 6. Bootstrap Icons (Lab 08 Exercise 1)
 

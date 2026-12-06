@@ -1,30 +1,24 @@
-# Dashboard integration · All five parts
+# Dashboard integration
 
-**December 4 update:** watchlist/theme and comparison/footer are now merged. The dashboard loads all five feature scripts; the single timer refreshes the selected quote/history, overview, watchlist, and comparison. See [UI review](ui-review.md) for the final grid and current checks. The notes below record the original Parts 1–3 integration and handoff contract.
+All five parts run in the root `index.html`. There is no separate preview application or temporary adapter. Serve the repository with a local static server to run the dashboard.
 
-The root `index.html` runs the real `market-overview.js`, `history-refresh.js`, and `market-data.js` scripts on one page. It loads no practice adapters or empty stand-in functions. GitHub Pages deploys this file directly instead of generating a preview selector.
+## Script order
 
-Search and popular-pair buttons call the shared `selectMarket()`. The quote and seven-day history follow the same selected pair. The shared timer refreshes the selected quote/history and popular pairs; missing watchlist/comparison callbacks are reported until their owners add them. A selection request counter discards outdated quote responses after rapid switching.
+1. `theme-init.js` restores the saved theme before rendering.
+2. Bootstrap, `market-overview.js`, `history-refresh.js`, `watchlist-theme.js`, and `market-comparison.js` load with `defer`.
+3. `market-data.js` provides shared requests, price/percentage/pair formatting, selected-asset coordination, and startup.
+4. `interface.js` manages navigation highlighting and closes the mobile menu.
 
-## Adding Parts 4 and 5
+Feature function definitions can load before their shared helpers because startup runs after the deferred scripts have loaded. Keep this order when editing script tags.
 
-- **Riga:** add the watchlist markup and shared page refinements, theme controls, `js/watchlist-theme.js`, and navigation link. Restore the two-column detail grid when placing the watchlist beside quote/history.
-- **Puhize:** add comparison markup, group footer, `js/market-comparison.js`, and its navigation link.
-- Place Save and Compare buttons in a `.quote-actions` row inside `#quote`, as described in the Part 2 guide.
-- Load the new feature scripts with `defer` before `js/market-data.js`. Startup already calls `initWatchlistAndTheme()` and `initComparison()` when those functions exist. Asset selection likewise calls `updateWatchlistButton()` and `updateCompareButton()` when available.
-- Return each feature's asynchronous refresh work so the timer waits for it. Repeat integration tests after merging.
+## Data flow
 
-## Verification · December 2, 2026
+Search and pair buttons call `selectMarket`. The selected quote and history follow that pair. Watchlist and comparison maintain their own lists. The single refresh timer updates the quote/history, overview, watchlist, and comparison, waits for their results, and reports failures.
 
-Passed actual local Chromium checks:
+Invalid prices never replace a valid selected quote. Missing movement and timestamps display Unavailable. Overview and comparison keep existing rows when a batch is incomplete, report missing prices, and ignore superseded requests. Comparison also checks provider timestamps before replacing cached prices.
 
-- Initial live six-pair overview, BTC quote, and seven completed history rows.
-- Lowercase Enter search and popular-pair selection updated quote and history together.
-- Gainers filter and empty input validation.
-- Manual quote refresh and actual one-minute auto-refresh of selected quote/history and overview, using the browser clock. Stop prevented further requests.
-- Delayed older quote response did not overwrite the latest selected asset.
-- Simulated connection failure kept the previous price and showed a readable error.
-- Mobile navbar expanded correctly. No page overflow at 360, 390, 768, 1024, or 1440px. Desktop/mobile screenshots were visually reviewed.
-- No unhandled application errors. Deliberately aborted requests generated expected network-error logs.
+## Collaboration
 
-Parts 4 and 5 are still required before the full assignment is complete. The standalone practice pages remain for development; they are not the site's entry point.
+Keep the full-name author markers in shared HTML/CSS and JavaScript. Shared formatting lives in `market-data.js`; feature-specific rendering remains in each member file. Retired practice pages remain available through Git history.
+
+Before deployment, check search, history, saved watchlist, comparison, timer Start/Stop, error messages, both themes, and mobile layout. See [UI review](ui-review.md) for the design notes.

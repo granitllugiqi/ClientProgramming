@@ -52,11 +52,13 @@ ClientProgramming/
 │   ├── market-data.js
 │   ├── history-refresh.js
 │   ├── watchlist-theme.js
-│   └── market-comparison.js
+│   ├── market-comparison.js
+│   ├── theme-init.js
+│   └── interface.js
 └── README.md
 ```
 
-Use a local static server, such as **VS Code Live Server**, and launch `index.html`. No build step or backend is required. `theme-init.js` restores the saved theme before the page renders; `interface.js` handles navigation feedback and closing the mobile menu.
+Use a local static server, such as **VS Code Live Server**, and launch `index.html`. No build step or backend is required. The old standalone practice pages have been retired. `theme-init.js` restores the saved theme before the page renders; `interface.js` handles navigation feedback and closing the mobile menu.
 
 ## Screenshots
 

@@ -13,7 +13,11 @@ function readWatchlistSymbols() {
     if (Array.isArray(savedSymbols)) {
       const validSymbols = [];
       for (const symbol of savedSymbols) {
-        if (typeof symbol === "string" && isLettersAndDigits(symbol) && !validSymbols.includes(symbol)) {
+        if (
+          typeof symbol === "string" &&
+          isLettersAndDigits(symbol) &&
+          !validSymbols.includes(symbol)
+        ) {
           validSymbols.push(symbol);
         }
       }
@@ -36,12 +40,12 @@ function saveWatchlistSetting(key, value) {
 
 function applyWatchlistTheme(theme) {
   document.documentElement.setAttribute("data-bs-theme", theme);
-  const isDark = theme === "dark";
-  const icon = document.getElementById("theme-icon");
-  const label = document.getElementById("theme-label");
+  const isDarkMode = theme === "dark";
+  const themeIcon = document.getElementById("theme-icon");
+  const themeLabel = document.getElementById("theme-label");
 
-  icon.className = isDark ? "bi bi-sun me-1" : "bi bi-moon-stars me-1";
-  label.textContent = isDark ? "Light mode" : "Dark mode";
+  themeIcon.className = isDarkMode ? "bi bi-sun me-1" : "bi bi-moon-stars me-1";
+  themeLabel.textContent = isDarkMode ? "Light mode" : "Dark mode";
 }
 
 function initWatchlistAndTheme() {
@@ -55,10 +59,15 @@ function initWatchlistAndTheme() {
     saveWatchlistSetting(watchlistThemeKey, nextTheme);
   });
 
-  document.getElementById("save-symbol").addEventListener("click", toggleSelectedWatchlistSymbol);
+  document
+    .getElementById("save-symbol")
+    .addEventListener("click", toggleSelectedWatchlistSymbol);
   updateWatchlistButton();
-  if (watchlistSymbols.length === 0) renderWatchlist();
-  else refreshWatchlist();
+  if (watchlistSymbols.length === 0) {
+    renderWatchlist();
+  } else {
+    refreshWatchlist();
+  }
 }
 
 function updateWatchlistButton() {
@@ -72,7 +81,9 @@ function updateWatchlistButton() {
 function toggleSelectedWatchlistSymbol() {
   const quote = getSelectedQuote();
 
-  if (!quote) return;
+  if (!quote) {
+    return;
+  }
 
   if (watchlistSymbols.includes(quote.symbol)) {
     removeWatchlistSymbol(quote.symbol);
@@ -80,13 +91,19 @@ function toggleSelectedWatchlistSymbol() {
   }
 
   watchlistSymbols.push(quote.symbol);
-  if (hasWatchlistPrices(quote)) watchlistQuotes[quote.symbol] = quote;
+  if (hasWatchlistPrices(quote)) {
+    watchlistQuotes[quote.symbol] = quote;
+  }
   saveWatchlistChanges();
-  if (!watchlistQuotes[quote.symbol]) refreshWatchlist();
+  if (!watchlistQuotes[quote.symbol]) {
+    refreshWatchlist();
+  }
 }
 
 function removeWatchlistSymbol(symbol) {
-  watchlistSymbols = watchlistSymbols.filter((savedSymbol) => savedSymbol !== symbol);
+  watchlistSymbols = watchlistSymbols.filter(
+    (savedSymbol) => savedSymbol !== symbol,
+  );
   delete watchlistQuotes[symbol];
   saveWatchlistChanges();
 }
@@ -98,13 +115,15 @@ function saveWatchlistChanges() {
 }
 
 function setWatchlistPriceError(showError) {
-  const error = document.getElementById("watchlist-error");
-  error.hidden = !showError;
-  error.textContent = showError ? "Could not update watchlist prices." : "";
+  const watchlistError = document.getElementById("watchlist-error");
+  watchlistError.hidden = !showError;
+  watchlistError.textContent = showError
+    ? "Could not update watchlist prices."
+    : "";
 }
 
 function hasWatchlistPrices(quote) {
-  return quote && !isMissing(quote.lastPrice) && !isMissing(quote.priceChangePercent);
+  return quote && !isMissing(quote.lastPrice) && Number(quote.lastPrice) > 0;
 }
 
 async function refreshWatchlist() {
@@ -113,10 +132,14 @@ async function refreshWatchlist() {
   const requestedSymbols = watchlistSymbols.slice();
 
   watchlistLoading = requestedSymbols.length > 0;
-  if (!watchlistLoading) return true;
+  if (!watchlistLoading) {
+    return true;
+  }
 
   setWatchlistPriceError(false);
-  if (requestedSymbols.some((symbol) => !watchlistQuotes[symbol])) renderWatchlist();
+  if (requestedSymbols.some((symbol) => !watchlistQuotes[symbol])) {
+    renderWatchlist();
+  }
 
   let quotes;
   try {
@@ -124,23 +147,38 @@ async function refreshWatchlist() {
   } catch (error) {
     quotes = [];
   }
-  if (requestNumber !== watchlistRefreshNumber) return true;
-  if (!Array.isArray(quotes)) quotes = [];
+  if (requestNumber !== watchlistRefreshNumber) {
+    return true;
+  }
+  if (!Array.isArray(quotes)) {
+    quotes = [];
+  }
 
   const receivedSymbols = [];
   for (const quote of quotes) {
-    if (!hasWatchlistPrices(quote) || !watchlistSymbols.includes(quote.symbol)) continue;
+    if (
+      !hasWatchlistPrices(quote) ||
+      !watchlistSymbols.includes(quote.symbol)
+    ) {
+      continue;
+    }
 
     receivedSymbols.push(quote.symbol);
-    const lastQuote = watchlistQuotes[quote.symbol];
-    const lastTime = lastQuote ? Number(lastQuote.closeTime) || 0 : 0;
-    const newTime = Number(quote.closeTime) || 0;
+    const cachedQuote = watchlistQuotes[quote.symbol];
+    const cachedQuoteTimestamp = cachedQuote
+      ? Number(cachedQuote.closeTime) || 0
+      : 0;
+    const incomingQuoteTimestamp = Number(quote.closeTime) || 0;
 
-    if (newTime >= lastTime) watchlistQuotes[quote.symbol] = quote;
+    if (incomingQuoteTimestamp >= cachedQuoteTimestamp) {
+      watchlistQuotes[quote.symbol] = quote;
+    }
   }
 
   const missingPrices = requestedSymbols.some((symbol) => {
-    return watchlistSymbols.includes(symbol) && !receivedSymbols.includes(symbol);
+    return (
+      watchlistSymbols.includes(symbol) && !receivedSymbols.includes(symbol)
+    );
   });
   watchlistLoading = false;
   setWatchlistPriceError(missingPrices);
@@ -149,92 +187,105 @@ async function refreshWatchlist() {
 }
 
 function renderWatchlist() {
-  const list = document.getElementById("watchlist-items");
-  const status = document.getElementById("watchlist-status");
+  const watchlistItems = document.getElementById("watchlist-items");
+  const watchlistStatus = document.getElementById("watchlist-status");
   const isEmpty = watchlistSymbols.length === 0;
-/* END Riga Sadiku. */
-/* BEGIN Lorand Pervizaj. */
-  const count = document.getElementById("watchlist-count");
-  if (count) count.textContent = watchlistSymbols.length;
-/* END Lorand Pervizaj. */
-/* BEGIN Riga Sadiku. */
-  const oldButtons = Array.from(list.querySelectorAll("button"));
+  /* END Riga Sadiku. */
+  /* BEGIN Lorand Pervizaj. */
+  const watchlistCount = document.getElementById("watchlist-count");
+  if (watchlistCount) {
+    watchlistCount.textContent = watchlistSymbols.length;
+  }
+  /* END Lorand Pervizaj. */
+  /* BEGIN Riga Sadiku. */
+  const oldButtons = Array.from(watchlistItems.querySelectorAll("button"));
   const focusedIndex = oldButtons.indexOf(document.activeElement);
-  list.textContent = "";
-  status.hidden = !isEmpty;
+  watchlistItems.textContent = "";
+  watchlistStatus.hidden = !isEmpty;
 
   if (isEmpty) {
     setWatchlistPriceError(false);
   }
 
   for (const symbol of watchlistSymbols) {
-    list.appendChild(createWatchlistItem(symbol));
+    watchlistItems.appendChild(createWatchlistItem(symbol));
   }
 
   if (focusedIndex !== -1) {
-    const buttons = list.querySelectorAll("button");
+    const buttons = watchlistItems.querySelectorAll("button");
     const nextButton = buttons[Math.min(focusedIndex, buttons.length - 1)];
-    const focusTarget = nextButton || document.getElementById("watchlist-title");
-    focusTarget.focus({preventScroll: true});
+    const focusTarget =
+      nextButton || document.getElementById("watchlist-title");
+    focusTarget.focus({ preventScroll: true });
   }
 }
 
 function createWatchlistItem(symbol) {
   const quote = watchlistQuotes[symbol];
-  const label = symbol.endsWith("USDT") ? quotePairLabel(symbol) : symbol;
+  const label = symbol.endsWith("USDT") ? formatPairLabel(symbol) : symbol;
   const item = document.createElement("li");
-  item.className = "list-group-item px-0 d-flex flex-wrap align-items-center gap-2";
+  item.className =
+    "list-group-item px-0 d-flex flex-wrap align-items-center gap-2";
 
   const openButton = document.createElement("button");
   openButton.type = "button";
-  openButton.className = "watchlist-pair btn btn-link p-0 fw-semibold text-start";
+  openButton.className =
+    "watchlist-pair btn btn-link p-0 fw-semibold text-start";
   openButton.textContent = label;
   openButton.addEventListener("click", () => selectMarket(symbol));
 
-  const stats = document.createElement("div");
-  stats.className = "watchlist-quote ms-auto text-end";
-  const price = document.createElement("div");
-  price.className = "small fw-semibold";
-  price.textContent = watchlistLoading ? "Loading price…" : "Price unavailable";
-  if (quote) price.textContent = `${formatPrice(quote.lastPrice)} USDT`;
-  stats.appendChild(price);
+  const quoteDetails = document.createElement("div");
+  quoteDetails.className = "watchlist-quote ms-auto text-end";
+  const priceElement = document.createElement("div");
+  priceElement.className = "small fw-semibold";
+  priceElement.textContent = watchlistLoading
+    ? "Loading price…"
+    : "Price unavailable";
+  if (quote) {
+    priceElement.textContent = `${formatPrice(quote.lastPrice)} USDT`;
+  }
+  quoteDetails.appendChild(priceElement);
 
   if (quote) {
-    const change = document.createElement("div");
-    change.className = "small text-body-secondary";
-    const percent = Number(quote.priceChangePercent);
+    const changeElement = document.createElement("div");
+    changeElement.className = "small text-body-secondary";
+    const percentageChange = Number(quote.priceChangePercent);
     let arrow = "";
 
-    if (percent > 0) {
-      change.className = "small text-success text-success-emphasis";
+    if (percentageChange > 0) {
+      changeElement.className = "small text-success text-success-emphasis";
       arrow = "↑ ";
-    } else if (percent < 0) {
-      change.className = "small text-danger text-danger-emphasis";
+    } else if (percentageChange < 0) {
+      changeElement.className = "small text-danger text-danger-emphasis";
       arrow = "↓ ";
     }
 
-    const period = document.createElement("span");
-    period.className = "visually-hidden";
-    period.textContent = "24-hour change: ";
-    change.appendChild(period);
-    const changeText = document.createTextNode(arrow + formatPercent(percent));
-    change.appendChild(changeText);
-    stats.appendChild(change);
+    const periodLabel = document.createElement("span");
+    periodLabel.className = "visually-hidden";
+    periodLabel.textContent = "24-hour change: ";
+    changeElement.appendChild(periodLabel);
+    const changeText = document.createTextNode(
+      isMissing(quote.priceChangePercent)
+        ? "Unavailable"
+        : arrow + formatPercent(percentageChange),
+    );
+    changeElement.appendChild(changeText);
+    quoteDetails.appendChild(changeElement);
   }
 
   const removeButton = document.createElement("button");
   removeButton.type = "button";
-/* END Riga Sadiku. */
-/* BEGIN Granit Llugiqi. */
+  /* END Riga Sadiku. */
+  /* BEGIN Granit Llugiqi. */
   removeButton.className = "btn btn-sm btn-outline-danger compare-remove";
-/* END Granit Llugiqi. */
-/* BEGIN Riga Sadiku. */
+  /* END Granit Llugiqi. */
+  /* BEGIN Riga Sadiku. */
   removeButton.textContent = "Remove";
   removeButton.setAttribute("aria-label", `Remove ${label}`);
   removeButton.addEventListener("click", () => removeWatchlistSymbol(symbol));
 
   item.appendChild(openButton);
-  item.appendChild(stats);
+  item.appendChild(quoteDetails);
   item.appendChild(removeButton);
   return item;
 }
