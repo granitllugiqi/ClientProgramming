@@ -4,22 +4,6 @@ A responsive market dashboard for **Client Programming · Group B · RIT Kosovo*
 
 **Status:** All five parts are integrated: search, popular pairs, current quotes, seven-day history, auto-refresh, saved watchlist, dark mode, asset comparison, and team footer. See [UI review](docs/ui-review.md) for the layout improvements and verification notes.
 
-### Run the dashboard
-
-Open the root `index.html` with **VS Code Live Server**, or visit the live link below. It loads all five feature scripts directly. The `practice/` pages remain available for isolated development and are not loaded by the dashboard.
-
-### Part 1 preview
-
-Open `practice/market-overview.html` with **VS Code Live Server** to test symbol search, the popular pairs table, and the Gainers/Losers filter with live Binance data. See [Part 1 handoff](docs/part-1-handoff.md) for integration steps and test results.
-
-### Part 2 preview
-
-Open `practice/market-data.html` with **VS Code Live Server** to test the navbar, the selected quote card, and the error messages with live Binance data. See [Part 2 handoff](docs/part-2-handoff.md) for integration steps and test results.
-
-### Part 3 preview
-
-Open `practice/history-refresh.html` with **VS Code Live Server** to test actual BTC/ETH history, refresh controls, and theme compatibility. The preview's temporary helpers are separate from the dashboard code. See [Part 3 handoff](docs/part-3-handoff.md) for integration steps and test results.
-
 ## Live demo
 
 **Live website:** [Group B Market Tracker](https://granitllugiqi.github.io/ClientProgramming/)
