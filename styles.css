@@ -74,6 +74,48 @@
     padding-bottom: 0.75rem;
   }
 }
+
+.market-mood .progress {
+  height: 0.5rem;
+  background-color: var(--bs-secondary-bg);
+}
+
+.search-shortcut kbd {
+  font-size: 0.75rem;
+}
+
+.price-flash-up {
+  animation: price-flash-up 1.6s ease-out;
+}
+
+.price-flash-down {
+  animation: price-flash-down 1.6s ease-out;
+}
+
+@keyframes price-flash-up {
+  from {
+    background-color: rgba(var(--bs-success-rgb), 0.35);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+
+@keyframes price-flash-down {
+  from {
+    background-color: rgba(var(--bs-danger-rgb), 0.35);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .price-flash-up,
+  .price-flash-down {
+    animation: none;
+  }
+}
 /* END Granit Llugiqi. */
 
 /* BEGIN Rinor Berisha. */

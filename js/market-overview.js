@@ -1,6 +1,7 @@
 /* BEGIN Granit Llugiqi. */
 const popularPairs = ['BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'BNBUSDT', 'XRPUSDT', 'DOGEUSDT'];
 let overviewQuotes = [];
+let overviewPriceMoves = {};
 
 function isLettersAndDigits(text) {
     if (text.length === 0) {
@@ -56,6 +57,14 @@ function initOverview() {
 
     const overviewFilter = document.getElementById('overview-filter');
     overviewFilter.addEventListener('change', renderOverview);
+
+    document.addEventListener('keypress', function (event) {
+        const symbolInput = document.getElementById('symbol-input');
+        if (event.key === '/' && event.target !== symbolInput) {
+            event.preventDefault();
+            symbolInput.focus();
+        }
+    });
 }
 
 function showOverviewStatus(message, isError) {
@@ -170,7 +179,13 @@ function renderOverview() {
             pairCell.appendChild(createPairButton(quote.symbol));
 
             row.appendChild(pairCell);
-            row.appendChild(createNumberCell(formatPrice(quote.lastPrice)));
+            const priceCell = createNumberCell(formatPrice(quote.lastPrice));
+            if (overviewPriceMoves[quote.symbol] === 'up') {
+                priceCell.classList.add('price-flash-up');
+            } else if (overviewPriceMoves[quote.symbol] === 'down') {
+                priceCell.classList.add('price-flash-down');
+            }
+            row.appendChild(priceCell);
             row.appendChild(createChangeCell(quote.priceChangePercent));
 /* END Granit Llugiqi. */
 /* BEGIN Lorand Pervizaj. */
@@ -236,6 +251,62 @@ function renderTopMovers() {
     showTopMover('top-loser', topLoser, 'No losers in this list');
 }
 
+function renderMarketMood() {
+    let rising = 0;
+    let falling = 0;
+    for (let i = 0; i < overviewQuotes.length; i++) {
+        const change = Number(overviewQuotes[i].priceChangePercent);
+        if (change > 0) {
+            rising = rising + 1;
+        } else if (change < 0) {
+            falling = falling + 1;
+        }
+    }
+    const total = overviewQuotes.length;
+    const flat = total - rising - falling;
+
+    const moodText = document.getElementById('market-mood-text');
+    if (rising > falling) {
+        moodText.textContent = 'Mostly rising';
+        moodText.className = 'fw-semibold text-success';
+    } else if (falling > rising) {
+        moodText.textContent = 'Mostly falling';
+        moodText.className = 'fw-semibold text-danger';
+    } else {
+        moodText.textContent = 'Mixed market';
+        moodText.className = 'fw-semibold text-body-secondary';
+    }
+
+    let countText = '↑ ' + rising + ' rising · ↓ ' + falling + ' falling';
+    if (flat > 0) {
+        countText = countText + ' · ' + flat + ' flat';
+    }
+    document.getElementById('market-mood-count').textContent = countText;
+
+    document.getElementById('market-mood-up').style.width = (rising / total * 100) + '%';
+    document.getElementById('market-mood-down').style.width = (falling / total * 100) + '%';
+    document.getElementById('market-mood-bar').setAttribute('aria-label', rising + ' of ' + total + ' pairs rising, ' + falling + ' falling');
+}
+
+function findPriceMoves(newQuotes) {
+    const moves = {};
+    for (let i = 0; i < overviewQuotes.length; i++) {
+        const oldQuote = overviewQuotes[i];
+        for (let j = 0; j < newQuotes.length; j++) {
+            if (newQuotes[j].symbol === oldQuote.symbol) {
+                const oldPrice = Number(oldQuote.lastPrice);
+                const newPrice = Number(newQuotes[j].lastPrice);
+                if (newPrice > oldPrice) {
+                    moves[oldQuote.symbol] = 'up';
+                } else if (newPrice < oldPrice) {
+                    moves[oldQuote.symbol] = 'down';
+                }
+            }
+        }
+    }
+    return moves;
+}
+
 async function loadMarketOverview() {
     showOverviewStatus('Loading Binance pairs…', false);
 
@@ -247,9 +318,12 @@ async function loadMarketOverview() {
             return false;
         }
 
+        overviewPriceMoves = findPriceMoves(quotes);
         overviewQuotes = quotes;
         renderOverview();
+        overviewPriceMoves = {};
         renderTopMovers();
+        renderMarketMood();
         showOverviewStatus('', false);
         return true;
     } catch (error) {
