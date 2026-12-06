@@ -225,7 +225,7 @@ function createWatchlistItem(symbol) {
   const label = symbol.endsWith("USDT") ? formatPairLabel(symbol) : symbol;
   const item = document.createElement("li");
   item.className =
-    "list-group-item px-0 d-flex flex-wrap align-items-center gap-2";
+    "list-group-item px-0 py-2 d-flex flex-wrap align-items-center gap-2";
 
   const openButton = document.createElement("button");
   openButton.type = "button";
