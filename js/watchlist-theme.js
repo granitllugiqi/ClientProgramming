@@ -202,6 +202,7 @@ function renderWatchlist() {
   const focusedIndex = oldButtons.indexOf(document.activeElement);
   watchlistItems.textContent = "";
   watchlistStatus.hidden = !isEmpty;
+  watchlistItems.classList.toggle("watchlist-scroll", watchlistSymbols.length >= 4);
 
   if (isEmpty) {
     setWatchlistPriceError(false);
