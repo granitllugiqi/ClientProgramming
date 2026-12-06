@@ -133,6 +133,10 @@
 /* END Rinor Berisha. */
 
 /* BEGIN Riga Sadiku. */
+#asset-details #quote {
+  height: auto !important;
+}
+
 #watchlist-items {
   max-height: 22rem;
   overflow-y: auto;
